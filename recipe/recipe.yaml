@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: mimalloc
-  version: "3.7.1"
+  version: "3.7.2"
 
 package:
   name: ${{ name|lower }}
@@ -10,10 +10,8 @@ package:
 
 source:
   - url: https://github.com/microsoft/mimalloc/archive/v${{ version }}.tar.gz
-    sha256: 8bc9f820eaf3dad3509d7930d80c40512bc51e04989641f892ee64c46b7ab0d8
+    sha256: 17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb
     patches:
-      # Detect byte order without running target binaries during cross-compilation.
-      - patches/cross-compile-endianness.patch
       - if: win
         then:
           - patches/0002-cmake-Suppress-int-conversion-warnings-on-Windows.patch
