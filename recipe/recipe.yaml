@@ -12,8 +12,6 @@ source:
   - url: https://github.com/microsoft/mimalloc/archive/v${{ version }}.tar.gz
     sha256: 17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb
     patches:
-      # Detect byte order without running target binaries during cross-compilation.
-      - patches/cross-compile-endianness.patch
       - if: win
         then:
           - patches/0002-cmake-Suppress-int-conversion-warnings-on-Windows.patch
