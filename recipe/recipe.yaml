@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: mimalloc
-  version: "3.7.2"
+  version: "3.7.3"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   - url: https://github.com/microsoft/mimalloc/archive/v${{ version }}.tar.gz
-    sha256: 17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb
+    sha256: c588f4c202a6e009258125f163b4964a435aa2c9abc0f158de2a7c8d2682e684
     patches:
       - if: win
         then:
@@ -18,10 +18,10 @@ source:
   - if: win
     then:
       - url: https://github.com/microsoft/mimalloc/raw/v${{ version }}/bin/mimalloc-redirect.lib
-        sha256: 39ef7147f6d563a48b019db2f197ae34487bd3daa1b91a369ce7ba32179f7cb6
+        sha256: 4f9f14c6e9e7e3c69c8eb4ae90544c5da30401e3d34e02f7a6d0a0befb3aaece
         target_directory: bin
       - url: https://github.com/microsoft/mimalloc/raw/v${{ version }}/bin/mimalloc-redirect.dll
-        sha256: bc3dfdf51fbc80b88cb62cdb6a6784ecc894164bdd4ae7f3885048d870809491
+        sha256: 3076c4edef565d24f524006a77fbc39e89ed2b4954b74d8e09aea9f895bade4c
         target_directory: bin
 
 build:
